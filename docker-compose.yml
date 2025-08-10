@@ -1,0 +1,18 @@
+version: "3.8"
+services:
+  php-app:
+    build: ./php-app
+    ports:
+      - "8000:80"
+    networks:
+      - appnet
+
+  internal-api:
+    image: hashicorp/http-echo
+    command: ["-text=SECRET INTERNAL DATA"]
+    networks:
+      - appnet
+
+networks:
+  appnet:
+
